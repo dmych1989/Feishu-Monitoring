@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>设置 · 微信/QQ 自动客服</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">客</div>
+      <div>
+        <div class="brand-name">自动客服</div>
+        <div class="brand-sub">微信 / QQ · 设置面板</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-item active" data-page="run">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>运行</span>
+      </div>
+      <div class="nav-item" data-page="contacts">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>联系人</span>
+      </div>
+      <div class="nav-item" data-page="models">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        <span>模型</span>
+      </div>
+      <div class="nav-item" data-page="ai">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg>
+        <span>AI 能力</span>
+      </div>
+      <div class="nav-item" data-page="channels">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span>渠道管理</span>
+      </div>
+      <div class="nav-item" data-page="persona">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>会话人设</span>
+      </div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="pill-status">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">连接本地服务…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 内容 -->
+  <main class="content">
+    <!-- 运行 -->
+    <section class="page active" id="page-run">
+      <div class="page-head">
+        <div class="page-title">运行</div>
+        <div class="page-desc">查看各组件运行状态，诊断消息通道与飞书连通性。</div>
+      </div>
+
+      <div class="section-title">组件运行状态
+        <span class="section-desc" id="run-refresh-hint"></span>
+      </div>
+      <div class="card" id="comp-list"></div>
+
+      <div class="section-title">通道测试
+        <span class="section-desc">验证 lark-cli、飞书凭证、桥接端口与各组件</span>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">诊断消息通道</div>
+            <div class="row-sub">运行一次完整连通性检查，结果输出在下方。</div>
+          </div>
+          <div class="row-ctl">
+            <button class="btn btn-primary" id="btn-test">开始测试</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">打开所有渠道</div>
+            <div class="row-sub">一键拉起微信×2 与 QQ 聊天窗口（热键注入，已开的不重复打开）。</div>
+          </div>
+          <div class="row-ctl">
+            <button class="btn btn-secondary" id="btn-open-channels">打开所有渠道</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-title">测试结果</div>
+      <div class="test-out" id="test-out">点击「开始测试」查看结果。</div>
+
+      <div class="section-title">配置备份
+        <span class="section-desc">导出 zip 时密钥字段自动置空；还原后需重新填写密钥</span>
+      </div>
+      <div class="card" id="backup-list"></div>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn btn-primary" id="btn-backup-create">创建备份</button>
+      </div>
+    </section>
+
+    <!-- 联系人 -->
+    <section class="page" id="page-contacts">
+      <div class="page-head">
+        <div class="page-title">联系人</div>
+        <div class="page-desc">每个联系人自动对应飞书联系人，对应不上则留空。右键可加入/移出白名单。</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented" id="acct-tabs"></div>
+        <div class="grow"></div>
+        <div class="segmented" id="kind-tabs"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input class="input" id="contact-search" placeholder="搜索联系人 / 标识" />
+        </div>
+        <button class="btn btn-secondary" id="btn-refresh-contacts">刷新通讯录</button>
+      </div>
+
+      <div class="contact-table">
+        <div class="ct-head">
+          <div>名称</div><div>飞书联系人</div><div>标识</div><div>类型</div><div>白名单</div>
+        </div>
+        <div class="ct-body" id="ct-body"></div>
+      </div>
+      <div class="hint" id="contact-hint"></div>
+    </section>
+
+    <!-- 模型 -->
+    <section class="page" id="page-models">
+      <div class="page-head">
+        <div class="page-title">模型</div>
+        <div class="page-desc">配置 AI 服务来源与语音转写模型。</div>
+      </div>
+
+      <div class="section-title">服务来源</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main">
+            <div class="row-title">AI 服务</div>
+            <div class="row-sub">本地桥接由值守 Agent 回复；自定义服务使用 OpenAI-compatible 模型。</div>
+          </div>
+          <div class="row-ctl">
+            <div class="segmented" id="provider-seg">
+              <div class="seg active" data-val="bridge">本地桥接</div>
+              <div class="seg" data-val="custom">自定义服务</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">模型服务</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main"><div class="row-title">API 地址</div><div class="row-sub">OpenAI-compatible 服务地址</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="m-api-base" placeholder="http://127.0.0.1:18911/v1" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">API Key</div><div class="row-sub">用于访问模型服务的密钥</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="m-api-key" type="password" placeholder="sk-..." /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">文本模型</div><div class="row-sub">判断是否回复和生成回复</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="m-text-model" placeholder="gpt-4o-mini" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">视觉模型</div><div class="row-sub">截图判断和图片消息理解</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="m-vision-model" placeholder="gpt-4o" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">连接测试</div><div class="row-sub">分别验证文本与视觉模型</div></div>
+          <div class="row-ctl">
+            <button class="btn btn-secondary" id="btn-test-text">测试文本模型</button>
+            <button class="btn btn-secondary" id="btn-test-vision">测试视觉模型</button>
+            <button class="btn btn-primary" id="btn-save-model">保存</button>
+          </div>
+        </div>
+        <div class="row" id="model-test-row" style="display:none">
+          <div class="row-main"><div class="row-sub" id="model-test-result"></div></div>
+        </div>
+      </div>
+
+      <div class="section-title">语音转写模型
+        <span class="section-desc" id="voice-root-hint"></span>
+      </div>
+      <div class="card" id="voice-list"></div>
+    </section>
+
+    <!-- AI 能力 -->
+    <section class="page" id="page-ai">
+      <div class="page-head">
+        <div class="page-title">AI 能力</div>
+        <div class="page-desc">接入多家大模型与 LLMOps 平台（DeepSeek / 智谱 / Ollama / Dify / 扣子…），并为每个账号配置回复路由链：按序尝试，失败自动回退下一步。</div>
+      </div>
+
+      <div class="section-title">提供方
+        <span class="section-desc" id="ai-prov-hint"></span>
+      </div>
+      <div class="card" id="ai-prov-list"></div>
+      <div class="toolbar" style="margin-top:10px">
+        <select class="input" id="ai-preset-sel" style="width:230px"></select>
+        <button class="btn btn-secondary" id="btn-ai-add">快速添加</button>
+        <button class="btn btn-secondary" id="btn-ai-add-blank">新增空白</button>
+        <div class="grow"></div>
+        <button class="btn btn-danger btn-sm" id="btn-ai-del">删除选中</button>
+      </div>
+
+      <div class="section-title">提供方设置
+        <span class="section-desc" id="ai-edit-hint">在上方点选一个提供方进行编辑</span>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main"><div class="row-title">名称</div><div class="row-sub">仅自己看的显示名</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="ai-label" placeholder="DeepSeek" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">类型</div><div class="row-sub">OpenAI 兼容系 / Dify 应用 / 扣子机器人</div></div>
+          <div class="row-ctl">
+            <div class="segmented" id="ai-type-seg">
+              <div class="seg active" data-val="openai">OpenAI 兼容</div>
+              <div class="seg" data-val="dify">Dify</div>
+              <div class="seg" data-val="coze">扣子</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">API 地址</div><div class="row-sub" id="ai-base-sub">如 https://api.deepseek.com/v1</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="ai-api-base" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">API Key</div><div class="row-sub">本地 Ollama 可留空</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="ai-api-key" type="password" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">模型</div><div class="row-sub" id="ai-model-sub">模型名；扣子填 bot_id；Dify 留空</div></div>
+          <div class="row-ctl" style="width:320px"><input class="input" id="ai-model" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">温度</div><div class="row-sub">0~2，留空用默认</div></div>
+          <div class="row-ctl" style="width:120px"><input class="input" id="ai-temp" placeholder="默认" /></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">启用</div><div class="row-sub">关掉后路由链会跳过它</div></div>
+          <div class="row-ctl"><div class="toggle on" id="ai-enabled"></div></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">连接测试</div><div class="row-sub" id="ai-test-result">发一句 ping 验证连通</div></div>
+          <div class="row-ctl">
+            <button class="btn btn-secondary" id="btn-ai-test">测试</button>
+            <button class="btn btn-primary" id="btn-ai-save-prov">保存提供方</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">回复路由链
+        <span class="section-desc">每条客户消息按序尝试下列步骤，回复为空或失败则回退下一步；全部失败转人工</span>
+      </div>
+      <div class="toolbar">
+        <div class="segmented" id="ai-route-tabs"></div>
+        <div class="grow"></div>
+        <select class="input" id="ai-step-sel" style="width:220px"></select>
+        <button class="btn btn-secondary" id="btn-ai-step-add">添加步骤</button>
+        <button class="btn btn-primary" id="btn-ai-save-route">保存路由</button>
+      </div>
+      <div class="card" id="ai-step-list"></div>
+
+      <div class="section-title">语音（接口占位）
+        <span class="section-desc">STT 语音转写 / TTS 语音合成选型预留，实现待接入</span>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main"><div class="row-title">语音转写 STT</div><div class="row-sub">语音消息转文字</div></div>
+          <div class="row-ctl" style="width:280px"><select class="input" id="voice-stt"></select></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">语音合成 TTS</div><div class="row-sub">回复文字转语音</div></div>
+          <div class="row-ctl" style="width:280px"><select class="input" id="voice-tts"></select></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title"></div><div class="row-sub"></div></div>
+          <div class="row-ctl"><button class="btn btn-secondary" id="btn-voice-save">保存选型</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 渠道管理 -->
+    <section class="page" id="page-channels">
+      <div class="page-head">
+        <div class="page-title">渠道管理</div>
+        <div class="page-desc">企微客服 / Telegram / 钉钉群 / 飞书机器人收发消息，统一走 AI 路由回复。注意：企微原生适配器与 node 版 wecom-kf-bot 互斥，二选一（原生启用时自动避让防双回复）。</div>
+      </div>
+      <div class="section-title">渠道
+        <span class="section-desc" id="ch-hub-hint"></span>
+      </div>
+      <div id="ch-list"></div>
+
+      <div class="section-title">定时任务
+        <span class="section-desc">cron 五段「分 时 日 月 周」，如 0 9 * * 1-5 = 工作日 9 点；渠道中枢每 20 秒检查一次</span>
+      </div>
+      <div class="card" id="job-list"></div>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn btn-secondary" id="btn-job-add">新增任务</button>
+        <div class="grow"></div>
+        <button class="btn btn-primary" id="btn-job-save">保存定时任务</button>
+      </div>
+    </section>
+
+    <!-- 会话 · 人设 -->
+    <section class="page" id="page-persona">
+      <div class="page-head">
+        <div class="page-title">会话 · 人设</div>
+        <div class="page-desc">人设库的说话口吻按 会话/联系人/渠道 绑定（从细到粗），三条铁律始终最后追加；会话记录是 AI 回复用的多轮上下文，可查看、可清空。</div>
+      </div>
+
+      <div class="section-title">人设库
+        <span class="section-desc" id="persona-hint">保存后即时生效，不用重启</span>
+      </div>
+      <div class="card" id="persona-list"></div>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn btn-secondary" id="btn-persona-add">新增人设</button>
+        <div class="grow"></div>
+        <button class="btn btn-primary" id="btn-persona-save">保存人设库</button>
+      </div>
+
+      <div class="section-title">绑定与默认
+        <span class="section-desc">都留空 = 保持原行为（只用账号自带人设 + 三条铁律）</span>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="row-main"><div class="row-title">默认人设</div><div class="row-sub">所有没绑定的会话使用</div></div>
+          <div class="row-ctl" style="width:280px"><select class="input" id="persona-default"></select></div>
+        </div>
+        <div class="row">
+          <div class="row-main"><div class="row-title">绑定</div><div class="row-sub">键 = 会话ID（渠道:联系人）/ 联系人 / 渠道名，可手填</div></div>
+          <div class="row-ctl" style="width:460px">
+            <div id="persona-binds"></div>
+            <button class="btn btn-secondary btn-sm" id="btn-bind-add" style="margin-top:6px">加一条绑定</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">会话记录
+        <span class="section-desc" id="sess-hint"></span>
+      </div>
+      <div class="card" id="sess-list"></div>
+      <div class="section-title">会话详情
+        <span class="section-desc" id="sess-detail-hint">点上面的会话查看最近上下文</span>
+      </div>
+      <div class="card" id="sess-detail"></div>
+    </section>
+  </main>
+</div>
+
+<div class="ctx-menu" id="ctx-menu">
+  <div class="ctx-item" data-act="copy">复制标识</div>
+  <div class="ctx-item" data-act="wl-add">加入白名单</div>
+  <div class="ctx-item" data-act="wl-remove">移出白名单</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

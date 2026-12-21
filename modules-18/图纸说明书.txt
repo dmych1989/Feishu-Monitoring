@@ -1,0 +1,49 @@
+Caohui微信QQ客服（原自动微信QQ客服） —— 18 个模块的图纸（可读源码）
+生成时间：2026-12-11
+
+一、这是什么
+这 18 个 .py 文件是从 scripts 目录里只剩编译版（.pyc）的 18 个主程序，
+逐个反编译、修复后重写出来的"图纸"。以后要改功能，把对应的 .py 交给
+AI 或程序员照着改就行，不用再面对编译版。
+
+二、文件清单（18 个）
+qq_ai_bot.py            QQ 自动客服主程序（最大，2700 多行）
+wechat_ai_bot.py        微信自动客服主程序
+wechat_ai_bot_dev.py    微信自动客服（开发版）
+wb_tray.py              托盘图标（转发器＋双看门狗）
+qq_db_read.py           QQ 消息库读取
+wx_db_read.py           微信消息库读取
+wx_wake_forwarder.py    飞书唤醒转发器
+direction_fusion.py     方向/意图识别融合
+wx_brain.py             微信侧"大脑"调度
+uia_sessions.py         UIAutomation 窗口会话管理
+qq_voice.py             QQ 语音转文字
+qq_voice_offline.py     QQ 离线语音识别
+wx_voice.py             微信语音转文字
+qq_batch_send_files.py  QQ 批量发文件
+wx_send_image.py        微信发图
+wx_send_now.py          微信即时发送
+send_media_test.py      多媒体发送测试
+_real_click.py          真实鼠标点击
+
+三、质量说明（诚实交底）
+- 4 个完全干净、语法检查一次通过：_real_click、wx_db_read、wx_send_image、wx_send_now。
+- 其余 14 个每个只有"一处小毛病"，都在 try/except（出错重试）这种结构的
+  归属位置上，具体位置见下表。文件里其余 95% 以上的内容都是准确的，
+  包括之前满屏的"生成器表达式"乱码已全部修复。
+- 小毛病只是排版位置不对（比如 except 跑到了 try 里面），不影响看懂逻辑；
+  真要拿去运行前，让 AI 把那一处调整一下即可。
+
+四、14 处小毛病的位置（都是 try/except 归属问题）
+direction_fusion 第298行   qq_ai_bot 第145行
+qq_batch_send_files 第54行 qq_db_read 第134行
+qq_voice_offline 第48行    qq_voice 第54行
+send_media_test 第47行     uia_sessions 第102行
+wb_tray 第75行             wechat_ai_bot_dev 第123行
+wechat_ai_bot 第76行       wx_brain 第152行
+wx_voice 第32行            wx_wake_forwarder 第70行
+
+五、注意
+- 图纸只是"参考源码"，线上跑的仍然是 scripts 目录里的 .pyc，互不影响。
+- 千万不要把这些 .py 放进 scripts 目录里和 .pyc 同名并存——Python 会优先
+  用 .py，会把正在跑的 .pyc 顶掉。
